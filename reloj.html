@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reloj en Espejo</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h2>¿Qué hora ves en el espejo?</h2>
+    <input type="text" id="entrada" placeholder="hh:mm" maxlength="5">
+    <button onclick="calcular()">Calcular hora real</button>
+    <p id="resultado"></p>
+    <script>
+    function calcular() {
+        const entrada = document.getElementById("entrada").value.trim();
+        const resultado = document.getElementById("resultado");
+        
+        if (!entrada) {
+            resultado.innerHTML = "Ingresa una hora (hh:mm)";
+            return;
+        }
+        
+        try {
+            let [h, m] = entrada.split(':').map(Number);
+            if (isNaN(h) || isNaN(m) || h < 0 || h > 12 || m < 0 || m >= 60) {
+                resultado.innerHTML = "Hora inválida. Usa formato hh:mm (ej: 10:35)";
+                return;
+            }
+            
+            if (h === 12) h = 0;
+            
+            let nuevaH = 11 - h;
+            let nuevaM = m > 0 ? 60 - m : 0;
+            
+            if (nuevaM === 60) {
+                nuevaM = 0;
+                nuevaH++;
+            }
+            nuevaH = nuevaH % 12;
+            if (nuevaH === 0) nuevaH = 12;
+            
+            resultado.innerHTML = `La hora real es: <b>\( {nuevaH.toString().padStart(2,'0')}: \){nuevaM.toString().padStart(2,'0')}</b>`;
+        } catch (e) {
+            resultado.innerHTML = "Error de formato. Usa hh:mm";
+        }
+    }
+    </script>
+</body>
+</html>
